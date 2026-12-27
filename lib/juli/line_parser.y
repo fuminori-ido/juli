@@ -198,13 +198,15 @@ private
         yield [:URL, $2]
         scan_r($4, &block)    # not $3 since URL itself has (...)
         return
-
-      when /\A(.*)#{w}(.*)\z/m
-        scan_r($1, &block)
-        yield [:WIKINAME, w]
-        scan_r($2, &block)
-        return
       end
+
+      # Match the rightmost occurrence literally, even for names like C++.
+      before, name, after = str.rpartition(w)
+      next if name.empty?
+      scan_r(before, &block)
+      yield [:WIKINAME, name]
+      scan_r(after, &block)
+      return
     end
     yield [:STRING, str]
   end

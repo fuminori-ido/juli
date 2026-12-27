@@ -22,6 +22,12 @@ require 'test_helper'
     end
   end
   
+    def test_link_first_occurrence_of_wikiname_with_parentheses
+      Juli::Parser.new.parse('photo(macro).txt', Juli::Visitor::Html.new)
+      html = File.read(File.join(conf['output_top'], 'photo(macro).html'))
+      assert_include html, 'See <a class="wiki" href="photo(macro).html">photo(macro)</a> and photo(macro).'
+    end
+
     def test_html_helper_relative_from
       h = Juli::Visitor::Html.new
       assert_equal './juli.js',     h.relative_from('a.txt',      'juli.js')
