@@ -19,6 +19,10 @@ class LineParserTest < Test::Unit::TestCase
 [%w(abc W:test def),       'abctestdef', %w(test te)],
 # longest match has higher priority(2)
 [%w(abc W:test de W:te f), 'abctestdetef', %w(test te)],
+# punctuation in wikinames is literal
+[['See ', 'W:photo(macro)', '.'], 'See photo(macro).', ['photo(macro)']],
+[['Use ', 'W:C++', ' today'], 'Use C++ today', ['C++']],
+[['v1x2 ', 'W:v1.2', '.'], 'v1x2 v1.2.', ['v1.2']],
 # multiline
 [['abc', 'W:test', "d\ne", 'W:te', 'f'], "abctestd\netef", %w(test te)],
 # wikiname in HTML tag should be escaped

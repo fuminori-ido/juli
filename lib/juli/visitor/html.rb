@@ -78,8 +78,7 @@ module Juli::Visitor
           n.str
         else
           @_html_visitor.wikiname_visited[n.str] = true
-          decoded = Juli::Wiki.decode(n.str)
-          content_tag(:a, decoded, :class=>'wiki', :href=>decoded + conf['ext'])
+          content_tag(:a, n.str, :class=>'wiki', :href=>n.str + conf['ext'])
         end
       end
   
